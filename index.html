@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nature's Canvas</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --green:#1a6b3a;--teal:#0d9b8a;--deep:#0a2e44;
+    --sky:#87ceeb;--sand:#f5e6c8;--white:#ffffff;
+  }
+  body{font-family:'Segoe UI',sans-serif;overflow-x:hidden;background:#0a1f0f;}
+  /* NAV */
+  nav{position:fixed;top:0;width:100%;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 3rem;background:rgba(10,20,15,0.7);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.08);}
+  .logo{color:#7fd4a0;font-size:1.4rem;font-weight:700;letter-spacing:2px;}
+  .nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;margin-left:2rem;font-size:0.9rem;letter-spacing:1px;transition:color 0.3s;}
+  .nav-links a:hover{color:#7fd4a0;}
+  /* HERO */
+  #hero{height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+  .hero-bg{position:absolute;inset:0;background:linear-gradient(160deg,#0a2e1a 0%,#145c30 40%,#0d4a5e 100%);}
+  .hero-content{position:relative;z-index:2;text-align:center;color:#fff;}
+  .hero-content h1{font-size:clamp(2.5rem,7vw,5rem);font-weight:300;letter-spacing:6px;text-transform:uppercase;line-height:1.1;}
+  .hero-content h1 span{color:#7fd4a0;font-weight:700;}
+  .hero-content p{margin-top:1.2rem;font-size:1.1rem;color:rgba(255,255,255,0.6);letter-spacing:3px;text-transform:uppercase;}
+  .scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:rgba(255,255,255,0.4);font-size:0.8rem;letter-spacing:2px;animation:bounce 2s infinite;}
+  @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(8px);}}
+  /* SVG SCENES */
+  .scene-wrap{display:flex;flex-direction:column;align-items:center;}
+  svg.scene{width:100%;max-width:900px;display:block;border-radius:16px;overflow:hidden;}
+  /* SECTION LAYOUT */
+  .section{padding:5rem 2rem;display:flex;flex-direction:column;align-items:center;gap:2rem;}
+  .section-header{text-align:center;color:#fff;}
+  .section-header h2{font-size:clamp(1.6rem,4vw,2.8rem);font-weight:300;letter-spacing:4px;text-transform:uppercase;}
+  .section-header h2 em{color:#7fd4a0;font-style:normal;font-weight:700;}
+  .section-header p{margin-top:0.7rem;color:rgba(255,255,255,0.5);letter-spacing:2px;font-size:0.9rem;}
+  /* SCENE BG COLORS */
+  #forest{background:linear-gradient(180deg,#051e10 0%,#0c3520 100%);}
+  #mountain{background:linear-gradient(180deg,#071a2a 0%,#0e2e42 100%);}
+  #underwater{background:linear-gradient(180deg,#020f1a 0%,#061e30 100%);}
+  #meadow{background:linear-gradient(180deg,#0a1e0d 0%,#12361a 100%);}
+  /* CARDS GRID */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;width:100%;max-width:960px;}
+  .card{background:rgba(255,255,255,0.04);border:1px solid rgba(127,212,160,0.15);border-radius:14px;padding:1.5rem;color:#fff;transition:transform 0.3s,border-color 0.3s;}
+  .card:hover{transform:translateY(-6px);border-color:rgba(127,212,160,0.5);}
+  .card-icon{font-size:2rem;margin-bottom:0.8rem;}
+  .card h3{font-size:1rem;font-weight:600;color:#7fd4a0;margin-bottom:0.4rem;}
+  .card p{font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.6;}
+  /* FOOTER */
+  footer{background:#030d05;text-align:center;padding:2rem;color:rgba(255,255,255,0.3);font-size:0.8rem;letter-spacing:2px;}
+  /* FISH SWIM ANIMATION */
+  @keyframes swim{0%{transform:translateX(0);}50%{transform:translateX(30px);}100%{transform:translateX(0);}}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+  @keyframes sway{0%,100%{transform:rotate(-5deg);}50%{transform:rotate(5deg);}}
+  @keyframes bubble{0%{opacity:0.8;transform:translateY(0);}100%{opacity:0;transform:translateY(-60px);}}
+  .fish-anim{animation:swim 4s ease-in-out infinite;}
+  .float-anim{animation:float 6s ease-in-out infinite;}
+  .sway-anim{animation:sway 3s ease-in-out infinite;transform-origin:bottom center;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">🌿 NATURE'S CANVAS</div>
+  <div class="nav-links">
+    <a href="#forest">Forest</a>
+    <a href="#mountain">Mountains</a>
+    <a href="#underwater">Underwater</a>
+    <a href="#meadow">Meadow</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.18" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+    <!-- Stars -->
+    <circle cx="120" cy="80" r="1.2" fill="#fff"/><circle cx="340" cy="50" r="0.8" fill="#fff"/>
+    <circle cx="560" cy="120" r="1.5" fill="#fff"/><circle cx="780" cy="40" r="1" fill="#fff"/>
+    <circle cx="950" cy="90" r="1.3" fill="#fff"/><circle cx="1100" cy="60" r="0.9" fill="#fff"/>
+    <circle cx="200" cy="160" r="0.7" fill="#fff"/><circle cx="450" cy="30" r="1.1" fill="#fff"/>
+    <!-- Mountains silhouette -->
+    <polygon points="0,700 200,300 400,500 600,250 800,450 1000,200 1200,350 1200,700" fill="#0d3d1e" opacity="0.6"/>
+    <polygon points="0,700 100,420 300,550 500,350 700,520 900,280 1100,430 1200,700" fill="#09281a" opacity="0.8"/>
+    <!-- Trees -->
+    <polygon points="50,700 70,600 90,700" fill="#0f4a22"/><polygon points="150,700 175,580 200,700" fill="#0d4020"/>
+    <polygon points="1050,700 1070,610 1090,700" fill="#0f4a22"/><polygon points="1120,700 1145,595 1170,700" fill="#0d4020"/>
+  </svg>
+  <div class="hero-content">
+    <h1>Nature's <span>Canvas</span></h1>
+    <p>Explore Earth's Most Beautiful Landscapes</p>
+  </div>
+  <div class="scroll-hint">↓ &nbsp; SCROLL TO EXPLORE</div>
+</section>
+
+<!-- ===== FOREST ===== -->
+<section class="section" id="forest">
+  <div class="section-header">
+    <h2>The <em>Forest</em> Realm</h2>
+    <p>Ancient canopies · Mossy floors · Dappled light</p>
+  </div>
+  <div class="scene-wrap">
+    <svg class="scene" viewBox="0 0 900 440" xmlns="http://www.w3.org/2000/svg">
+      <!-- Sky through canopy -->
+      <defs>
+        <radialGradient id="sunGrad" cx="50%" cy="20%" r="60%">
+          <stop offset="0%" stop-color="#d4f0e0"/><stop offset="100%" stop-color="#0d3d1e"/>
+        </radialGradient>
+      </defs>
+      <rect width="900" height="440" fill="url(#sunGrad)"/>
+      <!-- Far trees -->
+      <ellipse cx="150" cy="220" rx="70" ry="130" fill="#0d4020" opacity="0.7"/>
+      <ellipse cx="760" cy="210" rx="80" ry="140" fill="#0c3b1c" opacity="0.7"/>
+      <ellipse cx="450" cy="180" rx="90" ry="160" fill="#0f4a26" opacity="0.8"/>
+      <!-- Tree trunks far -->
+      <rect x="140" y="310" width="18" height="130" rx="4" fill="#1a1005"/>
+      <rect x="754" y="310" width="20" height="130" rx="4" fill="#1a1005"/>
+      <rect x="442" y="290" width="22" height="150" rx="4" fill="#130e05"/>
+      <!-- Mid trees -->
+      <ellipse cx="280" cy="270" rx="65" ry="120" fill="#186635"/>
+      <ellipse cx="630" cy="260" rx="70" ry="125" fill="#175f30"/>
+      <rect x="272" y="360" width="16" height="80" rx="3" fill="#1a1005"/>
+      <rect x="622" y="355" width="18" height="85" rx="3" fill="#1a1005"/>
+      <!-- Forest floor -->
+      <ellipse cx="450" cy="430" rx="460" ry="60" fill="#0a2a10"/>
+      <ellipse cx="450" cy="420" rx="420" ry="30" fill="#0d3318"/>
+      <!-- Ferns ground level -->
+      <ellipse cx="100" cy="415" rx="55" ry="20" fill="#1d7a42" opacity="0.8"/>
+      <ellipse cx="800" cy="418" rx="60" ry="18" fill="#1d7a42" opacity="0.8"/>
+      <ellipse cx="400" cy="422" rx="40" ry="14" fill="#239650" opacity="0.7"/>
+      <!-- Sunbeams -->
+      <line x1="450" y1="0" x2="350" y2="440" stroke="#d4f0e0" stroke-width="18" opacity="0.05"/>
+      <line x1="450" y1="0" x2="500" y2="440" stroke="#d4f0e0" stroke-width="12" opacity="0.04"/>
+      <line x1="350" y1="0" x2="280" y2="440" stroke="#d4f0e0" stroke-width="10" opacity="0.04"/>
+      <!-- Fireflies -->
+      <circle cx="320" cy="300" r="3" fill="#ffffa0" opacity="0.9"/>
+      <circle cx="580" cy="280" r="2.5" fill="#ffffa0" opacity="0.8"/>
+      <circle cx="180" cy="340" r="2" fill="#ffffa0" opacity="0.7"/>
+      <!-- Bird silhouette -->
+      <path d="M600 120 Q610 112 620 120 Q630 112 640 120" stroke="#1a4020" stroke-width="2" fill="none"/>
+      <!-- Mushrooms -->
+      <ellipse cx="220" cy="430" rx="10" ry="5" fill="#c0392b"/><rect x="218" y="420" width="4" height="10" rx="2" fill="#f5cba7"/>
+      <ellipse cx="670" cy="428" rx="8" ry="4" fill="#e74c3c"/><rect x="668" y="419" width="4" height="9" rx="2" fill="#f5cba7"/>
+    </svg>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="card-icon">🌲</div><h3>Temperate Rainforest</h3><p>Where moss carpets every surface and the canopy filters emerald light year-round.</p></div>
+    <div class="card"><div class="card-icon">🍄</div><h3>Forest Floor</h3><p>A hidden universe of fungi, ferns and ancient root networks connecting all life.</p></div>
+    <div class="card"><div class="card-icon">🦋</div><h3>Forest Wildlife</h3><p>Fireflies, owls, and thousands of species thriving beneath the sheltering boughs.</p></div>
+  </div>
+</section>
+
+<!-- ===== MOUNTAIN ===== -->
+<section class="section" id="mountain">
+  <div class="section-header">
+    <h2><em>Mountain</em> Peaks</h2>
+    <p>Snow-capped summits · Alpine lakes · Crisp air</p>
+  </div>
+  <div class="scene-wrap">
+    <svg class="scene" viewBox="0 0 900 440" xmlns="http://www.w3.org/2000/svg">
+      <!-- Sky -->
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0a1929"/><stop offset="60%" stop-color="#1a4a7a"/><stop offset="100%" stop-color="#2e7fb8"/>
+        </linearGradient>
+        <linearGradient id="lakeGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1e6fa0"/><stop offset="100%" stop-color="#0a2e44"/>
+        </linearGradient>
+      </defs>
+      <rect width="900" height="440" fill="url(#skyGrad)"/>
+      <!-- Stars -->
+      <circle cx="60" cy="30" r="1" fill="#fff" opacity="0.8"/><circle cx="180" cy="18" r="1.2" fill="#fff" opacity="0.9"/>
+      <circle cx="320" cy="25" r="0.8" fill="#fff"/><circle cx="720" cy="15" r="1" fill="#fff" opacity="0.7"/>
+      <circle cx="830" cy="35" r="1.3" fill="#fff" opacity="0.8"/>
+      <!-- Far mountains -->
+      <polygon points="0,360 120,180 240,290 370,120 500,250 640,150 780,240 900,160 900,440 0,440" fill="#1a3a5c"/>
+      <!-- Snow caps far -->
+      <polygon points="370,120 340,165 400,165" fill="#e8f4f8" opacity="0.85"/>
+      <polygon points="640,150 612,195 668,195" fill="#e8f4f8" opacity="0.8"/>
+      <!-- Mid mountains -->
+      <polygon points="0,440 80,260 200,350 350,200 500,320 650,210 800,300 900,240 900,440" fill="#1d4a72"/>
+      <!-- Snow caps mid -->
+      <polygon points="350,200 318,250 382,250" fill="#eef5f8"/>
+      <polygon points="650,210 622,258 678,258" fill="#eef5f8"/>
+      <!-- Nearest mountains -->
+      <polygon points="0,440 -20,340 150,440" fill="#0e2236"/>
+      <polygon points="750,440 920,320 960,440" fill="#0e2236"/>
+      <!-- Alpine lake -->
+      <ellipse cx="450" cy="400" rx="200" ry="35" fill="url(#lakeGrad)" opacity="0.9"/>
+      <!-- Lake reflection shimmer -->
+      <line x1="360" y1="393" x2="400" y2="393" stroke="#5ab4dc" stroke-width="1" opacity="0.5"/>
+      <line x1="440" y1="396" x2="490" y2="396" stroke="#5ab4dc" stroke-width="1" opacity="0.4"/>
+      <line x1="500" y1="392" x2="530" y2="392" stroke="#5ab4dc" stroke-width="1" opacity="0.5"/>
+      <!-- Pine trees foreground -->
+      <polygon points="60,440 80,360 100,440" fill="#0a2818"/>
+      <polygon points="100,440 122,350 144,440" fill="#0c3020"/>
+      <polygon points="755,440 778,355 800,440" fill="#0a2818"/>
+      <polygon points="800,440 822,365 844,440" fill="#0c3020"/>
+      <!-- Moon -->
+      <circle cx="780" cy="60" r="28" fill="#fdf6e3" opacity="0.9"/>
+      <circle cx="793" cy="52" r="23" fill="#1a4a7a" opacity="0.9"/>
+      <!-- Aurora hint -->
+      <path d="M0,100 Q225,60 450,90 Q675,120 900,80" stroke="#00ffaa" stroke-width="12" fill="none" opacity="0.07"/>
+      <path d="M0,130 Q225,95 450,120 Q675,148 900,110" stroke="#00eeff" stroke-width="8" fill="none" opacity="0.06"/>
+    </svg>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="card-icon">🏔️</div><h3>Alpine Peaks</h3><p>Majestic summits piercing the clouds, shaped by millennia of glacial sculpting.</p></div>
+    <div class="card"><div class="card-icon">🌊</div><h3>Glacial Lakes</h3><p>Mirror-clear alpine lakes reflecting skies so blue they seem painted by hand.</p></div>
+    <div class="card"><div class="card-icon">🌌</div><h3>Starlit Skies</h3><p>Above the treeline, the night sky blazes with stars invisible from lowlands.</p></div>
+  </div>
+</section>
+
+<!-- ===== UNDERWATER ===== -->
+<section class="section" id="underwater">
+  <div class="section-header">
+    <h2><em>Underwater</em> World</h2>
+    <p>Crystal clear water · Coral gardens · Sea life</p>
+  </div>
+  <div class="scene-wrap">
+    <svg class="scene" viewBox="0 0 900 480" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0aaac8"/><stop offset="40%" stop-color="#0677a1"/>
+          <stop offset="100%" stop-color="#023a5e"/>
+        </linearGradient>
+      </defs>
+      <rect width="900" height="480" fill="url(#waterGrad)"/>
+      <!-- Light caustics from surface -->
+      <ellipse cx="200" cy="30" rx="40" ry="8" fill="#7fffff" opacity="0.12"/>
+      <ellipse cx="500" cy="20" rx="55" ry="10" fill="#7fffff" opacity="0.1"/>
+      <ellipse cx="750" cy="35" rx="35" ry="7" fill="#7fffff" opacity="0.12"/>
+      <!-- Light rays -->
+      <polygon points="120,0 80,480 160,480" fill="#40e0ff" opacity="0.04"/>
+      <polygon points="350,0 300,480 400,480" fill="#40e0ff" opacity="0.05"/>
+      <polygon points="580,0 540,480 620,480" fill="#40e0ff" opacity="0.04"/>
+      <polygon points="780,0 750,480 810,480" fill="#40e0ff" opacity="0.05"/>
+      <!-- Sandy floor -->
+      <ellipse cx="450" cy="475" rx="470" ry="65" fill="#1a5e40"/>
+      <ellipse cx="450" cy="465" rx="450" ry="45" fill="#c8a56e" opacity="0.25"/>
+      <!-- Seagrass bed -->
+      <g class="sway-anim" style="animation-delay:0s">
+        <path d="M80,480 Q75,440 82,400 Q78,360 85,320" stroke="#1dc776" stroke-width="3" fill="none"/>
+        <path d="M90,480 Q85,445 92,410 Q88,375 95,340" stroke="#19b86b" stroke-width="3" fill="none"/>
+      </g>
+      <g class="sway-anim" style="animation-delay:0.5s">
+        <path d="M110,480 Q105,445 112,400 Q108,365 115,325" stroke="#22d484" stroke-width="3" fill="none"/>
+        <path d="M125,480 Q120,450 128,415" stroke="#1dc776" stroke-width="2.5" fill="none"/>
+      </g>
+      <g class="sway-anim" style="animation-delay:1s">
+        <path d="M820,480 Q815,440 822,400 Q818,360 825,320" stroke="#1dc776" stroke-width="3" fill="none"/>
+        <path d="M835,480 Q830,445 837,405 Q833,370 840,335" stroke="#19b86b" stroke-width="3" fill="none"/>
+      </g>
+      <!-- Coral reef structures -->
+      <!-- Brain coral -->
+      <ellipse cx="200" cy="440" rx="50" ry="30" fill="#e07850"/>
+      <path d="M160,440 Q180,425 200,440 Q220,425 240,440" stroke="#b85c32" stroke-width="1.5" fill="none"/>
+      <path d="M165,450 Q185,438 205,450 Q225,438 240,450" stroke="#b85c32" stroke-width="1.5" fill="none"/>
+      <!-- Branch coral -->
+      <path d="M380,480 L385,430 L375,390 M385,430 L395,395 M385,430 L370,400" stroke="#ff8c69" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M420,480 L425,445 L415,410 M425,445 L435,415 M425,445 L410,415" stroke="#ff7755" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <!-- Fan coral -->
+      <path d="M650,480 L655,380" stroke="#c0608c" stroke-width="3" fill="none"/>
+      <ellipse cx="655" cy="370" rx="35" ry="50" fill="none" stroke="#d070a0" stroke-width="1.2" opacity="0.7"/>
+      <line x1="640" y1="395" x2="670" y2="395" stroke="#d070a0" stroke-width="0.8" opacity="0.6"/>
+      <line x1="636" y1="385" x2="674" y2="385" stroke="#d070a0" stroke-width="0.8" opacity="0.6"/>
+      <line x1="635" y1="375" x2="675" y2="375" stroke="#d070a0" stroke-width="0.8" opacity="0.6"/>
+      <!-- Tube sponges -->
+      <path d="M750,480 Q748,450 750,420 Q748,395 752,370" stroke="#8844cc" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M768,480 Q766,455 768,428 Q766,405 770,380" stroke="#9955dd" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <!-- Sea anemone -->
+      <ellipse cx="530" cy="470" rx="20" ry="10" fill="#e84040"/>
+      <path d="M515,470 Q510,445 518,430" stroke="#ff6060" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M525,468 Q520,448 522,432" stroke="#ff7070" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M535,468 Q538,446 536,430" stroke="#ff6060" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M545,470 Q550,448 546,432" stroke="#ff7070" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- FISH — tropical school -->
+      <!-- Clownfish 1 -->
+      <g class="fish-anim" style="animation-delay:0s">
+        <ellipse cx="300" cy="200" rx="22" ry="12" fill="#ff6b1a"/>
+        <line x1="288" y1="190" x2="288" y2="212" stroke="#fff" stroke-width="2.5"/>
+        <line x1="300" y1="190" x2="300" y2="212" stroke="#fff" stroke-width="2.5"/>
+        <polygon points="322,200 336,192 336,208" fill="#ff6b1a"/>
+        <circle cx="284" cy="197" r="3" fill="#111"/>
+      </g>
+      <!-- Blue tang -->
+      <g class="fish-anim" style="animation-delay:1.5s">
+        <ellipse cx="560" cy="150" rx="26" ry="13" fill="#1e90ff"/>
+        <ellipse cx="564" cy="152" rx="14" ry="9" fill="#ffff00" opacity="0.5"/>
+        <polygon points="586,150 602,142 602,158" fill="#1e90ff"/>
+        <circle cx="544" cy="146" r="3.5" fill="#111"/>
+        <path d="M570,143 Q580,136 576,143" stroke="#000" stroke-width="1" fill="none"/>
+      </g>
+      <!-- Green fish -->
+      <g class="fish-anim" style="animation-delay:0.8s">
+        <ellipse cx="700" cy="250" rx="18" ry="10" fill="#22cc88"/>
+        <polygon points="718,250 730,244 730,256" fill="#22cc88"/>
+        <circle cx="686" cy="247" r="2.5" fill="#111"/>
+        <line x1="698" y1="242" x2="698" y2="258" stroke="#19b877" stroke-width="1.5"/>
+      </g>
+      <!-- Yellow fish pair -->
+      <g class="fish-anim" style="animation-delay:2s">
+        <ellipse cx="160" cy="300" rx="16" ry="9" fill="#ffd700"/>
+        <polygon points="176,300 188,294 188,306" fill="#ffd700"/>
+        <circle cx="148" cy="297" r="2.5" fill="#111"/>
+        <line x1="160" y1="293" x2="160" y2="307" stroke="#c8a000" stroke-width="1.5"/>
+      </g>
+      <g class="fish-anim" style="animation-delay:2.5s">
+        <ellipse cx="180" cy="316" rx="14" ry="8" fill="#ffd700"/>
+        <polygon points="194,316 204,311 204,321" fill="#ffd700"/>
+        <circle cx="168" cy="313" r="2" fill="#111"/>
+      </g>
+      <!-- Sea turtle -->
+      <g class="float-anim" style="animation-delay:1s">
+        <ellipse cx="450" cy="360" rx="38" ry="28" fill="#2e8b57"/>
+        <ellipse cx="450" cy="360" rx="30" ry="20" fill="#3cb371" opacity="0.7"/>
+        <path d="M416,356 Q400,345 398,358 Q400,370 416,363" fill="#2e8b57"/>
+        <path d="M484,356 Q500,345 502,358 Q500,370 484,363" fill="#2e8b57"/>
+        <path d="M440,333 Q430,320 436,315 Q445,325 450,332" fill="#2e8b57"/>
+        <path d="M460,333 Q470,320 464,315 Q455,325 450,332" fill="#2e8b57"/>
+        <path d="M450,388 Q445,402 450,408 Q455,402 450,388" fill="#2e8b57"/>
+        <circle cx="436" cy="355" r="3.5" fill="#111"/>
+      </g>
+      <!-- Jellyfish -->
+      <g class="float-anim" style="animation-delay:0.5s">
+        <ellipse cx="820" cy="180" rx="28" ry="20" fill="#ff88cc" opacity="0.6"/>
+        <path d="M800,198 Q802,230 798,260" stroke="#ff88cc" stroke-width="1.5" fill="none" opacity="0.5"/>
+        <path d="M810,200 Q812,235 808,265" stroke="#ffaadd" stroke-width="1.5" fill="none" opacity="0.5"/>
+        <path d="M820,200 Q822,238 820,270" stroke="#ff88cc" stroke-width="1.5" fill="none" opacity="0.5"/>
+        <path d="M830,200 Q832,235 828,264" stroke="#ffaadd" stroke-width="1.5" fill="none" opacity="0.5"/>
+        <path d="M840,198 Q842,230 838,260" stroke="#ff88cc" stroke-width="1.5" fill="none" opacity="0.5"/>
+      </g>
+      <!-- Bubbles -->
+      <circle cx="320" cy="420" r="5" fill="none" stroke="#a0e8ff" stroke-width="1.2" opacity="0.6"/>
+      <circle cx="330" cy="390" r="3.5" fill="none" stroke="#a0e8ff" stroke-width="1" opacity="0.5"/>
+      <circle cx="315" cy="360" r="4" fill="none" stroke="#a0e8ff" stroke-width="1" opacity="0.5"/>
+      <circle cx="600" cy="440" r="4" fill="none" stroke="#a0e8ff" stroke-width="1" opacity="0.6"/>
+      <circle cx="610" cy="415" r="3" fill="none" stroke="#a0e8ff" stroke-width="1" opacity="0.5"/>
+      <!-- Surface ripple at top -->
+      <path d="M0,12 Q112,0 225,12 Q337,24 450,12 Q562,0 675,12 Q787,24 900,12" stroke="#7fffff" stroke-width="2" fill="none" opacity="0.4"/>
+      <path d="M0,20 Q112,8 225,20 Q337,32 450,20 Q562,8 675,20 Q787,32 900,20" stroke="#7fffff" stroke-width="1.5" fill="none" opacity="0.25"/>
+    </svg>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="card-icon">🐠</div><h3>Coral Gardens</h3><p>Vibrant coral reefs teeming with thousands of species in a rainbow of colors.</p></div>
+    <div class="card"><div class="card-icon">🐢</div><h3>Sea Turtles</h3><p>Ancient mariners gliding effortlessly through crystal waters for over 100 million years.</p></div>
+    <div class="card"><div class="card-icon">🪸</div><h3>Deep Sea Life</h3><p>Bioluminescent jellyfish, fan corals, and creatures from another world entirely.</p></div>
+  </div>
+</section>
+
+<!-- ===== MEADOW ===== -->
+<section class="section" id="meadow">
+  <div class="section-header">
+    <h2>Wildflower <em>Meadow</em></h2>
+    <p>Rolling hills · Bloom carpets · Golden light</p>
+  </div>
+  <div class="scene-wrap">
+    <svg class="scene" viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="meadowSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1a4a8a"/><stop offset="50%" stop-color="#4a8ac8"/><stop offset="100%" stop-color="#c8e8f0"/>
+        </linearGradient>
+        <radialGradient id="sunGlow" cx="70%" cy="25%" r="30%">
+          <stop offset="0%" stop-color="#fff4a0" stop-opacity="0.8"/><stop offset="100%" stop-color="#4a8ac8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <!-- Sky -->
+      <rect width="900" height="420" fill="url(#meadowSky)"/>
+      <rect width="900" height="420" fill="url(#sunGlow)"/>
+      <!-- Sun -->
+      <circle cx="635" cy="95" r="38" fill="#fff7a0" opacity="0.95"/>
+      <circle cx="635" cy="95" r="28" fill="#fffbcc"/>
+      <!-- Clouds -->
+      <ellipse cx="200" cy="110" rx="70" ry="28" fill="#fff" opacity="0.85"/>
+      <ellipse cx="240" cy="100" rx="55" ry="32" fill="#fff" opacity="0.85"/>
+      <ellipse cx="160" cy="105" rx="50" ry="24" fill="#fff" opacity="0.85"/>
+      <ellipse cx="720" cy="140" rx="50" ry="22" fill="#fff" opacity="0.8"/>
+      <ellipse cx="755" cy="133" rx="42" ry="25" fill="#fff" opacity="0.8"/>
+      <!-- Rolling hills bg -->
+      <path d="M0,300 Q150,240 300,270 Q450,300 600,250 Q750,200 900,240 L900,420 L0,420Z" fill="#2e7a3e"/>
+      <path d="M0,330 Q100,295 250,310 Q400,325 550,290 Q700,255 900,275 L900,420 L0,420Z" fill="#3a8f4e"/>
+      <!-- Main meadow -->
+      <path d="M0,360 Q200,340 400,355 Q600,370 900,350 L900,420 L0,420Z" fill="#4aaa5e"/>
+      <!-- Grass strokes -->
+      <line x1="50" y1="380" x2="55" y2="360" stroke="#2e8040" stroke-width="1.5"/>
+      <line x1="65" y1="382" x2="62" y2="362" stroke="#35904a" stroke-width="1.5"/>
+      <line x1="80" y1="378" x2="84" y2="358" stroke="#2e8040" stroke-width="1.5"/>
+      <line x1="800" y1="375" x2="804" y2="355" stroke="#2e8040" stroke-width="1.5"/>
+      <line x1="815" y1="378" x2="812" y2="358" stroke="#35904a" stroke-width="1.5"/>
+      <!-- Wildflowers -->
+      <!-- Red poppies -->
+      <circle cx="120" cy="368" r="7" fill="#e8302a"/><line x1="120" y1="375" x2="120" y2="395" stroke="#2e8040" stroke-width="1.5"/>
+      <circle cx="180" cy="365" r="6" fill="#e0201a"/><line x1="180" y1="371" x2="178" y2="390" stroke="#2e8040" stroke-width="1.5"/>
+      <circle cx="240" cy="370" r="8" fill="#e8302a"/><line x1="240" y1="378" x2="242" y2="395" stroke="#2e8040" stroke-width="1.5"/>
+      <!-- Yellow sunflowers -->
+      <circle cx="350" cy="360" r="9" fill="#ffd700"/><circle cx="350" cy="360" r="5" fill="#8b4513"/><line x1="350" y1="369" x2="348" y2="390" stroke="#2e8040" stroke-width="2"/>
+      <circle cx="500" cy="358" r="8" fill="#ffcc00"/><circle cx="500" cy="358" r="4.5" fill="#7a3b0f"/><line x1="500" y1="366" x2="502" y2="388" stroke="#2e8040" stroke-width="2"/>
+      <!-- Purple lavender -->
+      <path d="M620,390 L622,368 L618,345" stroke="#9b59b6" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="618" cy="344" rx="5" ry="10" fill="#9b59b6" opacity="0.8"/>
+      <path d="M635,392 L636,372 L632,350" stroke="#8e44ad" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="632" cy="349" rx="4" ry="9" fill="#8e44ad" opacity="0.8"/>
+      <!-- Blue daisies -->
+      <circle cx="730" cy="365" r="7" fill="#4488ff"/><circle cx="730" cy="365" r="3.5" fill="#fffbe6"/><line x1="730" y1="372" x2="730" y2="392" stroke="#2e8040" stroke-width="1.5"/>
+      <circle cx="780" cy="368" r="6" fill="#5599ff"/><circle cx="780" cy="368" r="3" fill="#fffbe6"/><line x1="780" y1="374" x2="780" y2="393" stroke="#2e8040" stroke-width="1.5"/>
+      <!-- White daisies -->
+      <circle cx="450" cy="370" r="6" fill="#fff"/><circle cx="450" cy="370" r="3" fill="#ffd700"/><line x1="450" y1="376" x2="452" y2="395" stroke="#2e8040" stroke-width="1.5"/>
+      <!-- Butterfly -->
+      <path d="M550 310 Q560 295 570 310 Q580 295 590 310 Q580 325 570 310 Q560 325 550 310Z" fill="#ff9900" opacity="0.85"/>
+      <!-- Bee -->
+      <ellipse cx="400" cy="340" rx="8" ry="5" fill="#ffd700"/>
+      <line x1="393" y1="338" x2="393" y2="343" stroke="#333" stroke-width="1"/>
+      <line x1="407" y1="338" x2="407" y2="343" stroke="#333" stroke-width="1"/>
+      <line x1="396" y1="337" x2="404" y2="337" stroke="#333" stroke-width="1.2"/>
+      <line x1="395" y1="342" x2="405" y2="342" stroke="#333" stroke-width="1.2"/>
+      <!-- Birds in sky -->
+      <path d="M310 180 Q318 174 326 180" stroke="#24406a" stroke-width="1.8" fill="none"/>
+      <path d="M330 170 Q338 164 346 170" stroke="#24406a" stroke-width="1.8" fill="none"/>
+    </svg>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="card-icon">🌸</div><h3>Wildflowers</h3><p>Poppies, lavender, and daisies carpeting rolling hills in a riot of natural color.</p></div>
+    <div class="card"><div class="card-icon">🦋</div><h3>Pollinators</h3><p>Butterflies and bees dancing from bloom to bloom, sustaining all life around them.</p></div>
+    <div class="card"><div class="card-icon">☀️</div><h3>Golden Hours</h3><p>Dawn and dusk paint meadows in amber and rose — the most magical light on Earth.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>🌿 NATURE'S CANVAS &nbsp;·&nbsp; Celebrating Earth's Endless Beauty &nbsp;·&nbsp; Made with love for Nature Lovers</p>
+</footer>
+
+</body>
+</html>
